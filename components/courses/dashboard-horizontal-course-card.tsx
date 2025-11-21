@@ -28,11 +28,11 @@ export function DashboardHorizontalCourseCard({ title, description, teacher, ima
     return (
         <Card className={cn(
             'group',
-            "max-w-4xl w-full h-28 p-3 rounded-md transition-all duration-300 shadow-none",
+            "max-w-4xl w-full h-28 p-4 rounded-md transition-all duration-300 shadow-none",
             'flex-row items-center gap-3',
         )}
         >
-            <CardHeader className="p-0 w-28 aspect-video flex flex-col">
+            <CardHeader className="p-0 h-20 aspect-video flex flex-col">
                 <img
                     src={imageUrl}
                     alt={title}
