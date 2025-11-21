@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import {
+  IconBulb,
   IconCamera,
   IconChartBar,
   IconDashboard,
@@ -12,7 +13,10 @@ import {
   IconFolder,
   IconHelp,
   IconInnerShadowTop,
+  IconLayoutDashboard,
   IconListDetails,
+  IconMapRoute,
+  IconReceipt,
   IconReport,
   IconSearch,
   IconSettings,
@@ -34,6 +38,7 @@ import {
 } from "@/components/ui/sidebar"
 import { ModeToggle } from "@/components/mode-toggle"
 import Image from "next/image"
+import { useSession } from "@/contexts/SessionContext"
 
 const data = {
   user: {
@@ -43,29 +48,29 @@ const data = {
   },
   navMain: [
     {
-      title: "Dashboard",
-      url: "#",
-      icon: IconDashboard,
+      title: "داشبورد",
+      url: "/dashboard",
+      icon: IconLayoutDashboard,
     },
     {
-      title: "Lifecycle",
-      url: "#",
-      icon: IconListDetails,
+      title: "دوره‌های من",
+      url: "/dashboard/courses",
+      icon: IconMapRoute,
     },
     {
-      title: "Analytics",
-      url: "#",
+      title: "دوره‌های پیشنهادی",
+      url: "/dashboard/recommended-courses",
+      icon: IconBulb,
+    },
+    {
+      title: "لیست تراکنش‌ها",
+      url: "/dashboard/transactions",
+      icon: IconReceipt,
+    },
+    {
+      title: "آمار",
+      url: "/dashboard/statistics",
       icon: IconChartBar,
-    },
-    {
-      title: "Projects",
-      url: "#",
-      icon: IconFolder,
-    },
-    {
-      title: "Team",
-      url: "#",
-      icon: IconUsers,
     },
   ],
   navClouds: [
@@ -118,17 +123,17 @@ const data = {
   ],
   navSecondary: [
     {
-      title: "Settings",
+      title: "تنظیمات",
       url: "#",
       icon: IconSettings,
     },
     {
-      title: "Get Help",
+      title: "دریافت کمک",
       url: "#",
       icon: IconHelp,
     },
     {
-      title: "Search",
+      title: "جستجو",
       url: "#",
       icon: IconSearch,
     },
@@ -155,20 +160,23 @@ const data = {
 
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { user } = useSession()
+  
   return (
-    <Sidebar collapsible="offcanvas" {...props}>
+    <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
+              size={`lg`}
               className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
-              <a href="#" className="">
+              <a href="/">
                 <Image src={`/kabk.svg`} alt="KABK Academy" width={24} height={24} />
                 <p>
-                  <span className="font-semibold">آکادمی </span>
-                  <span className="font-black">کـــبـــک</span>
+                  <span aria-hidden="true" className="font-semibold">آکادمی </span>
+                  <span aria-hidden="true" className="font-black">کـــبـــک</span>
                 </p>
                 <p className="sr-only">آکادمی کبک</p>
               </a>
@@ -183,7 +191,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       <SidebarFooter>
         <ModeToggle />
-        <NavUser user={data.user} />
+        <NavUser user={user || data.user} />
       </SidebarFooter>
     </Sidebar>
   )
