@@ -34,7 +34,7 @@ export function NavMain({
                 size={`lg`}
               >
                 <Link href={item.url}>
-                  {item.icon && <item.icon className="size-6"/>}
+                  {item.icon && <item.icon className="size-6 group-data-[collapsible=icon]:mr-1"/>}
                   <span>{item.title}</span>
                 </Link>
               </SidebarMenuButton>
