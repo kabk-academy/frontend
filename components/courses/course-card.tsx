@@ -1,35 +1,17 @@
 "use client"
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { cn, getDominantColor } from "@/lib/utils";
-import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+import { MinimalCourseType } from "@/types/course";
 
-interface CourseCardProps {
-    title: string;
-    description: string;
-    teacher: string;
-    imageUrl: string;
-}
-
-export function CourseCard({ title, description, teacher, imageUrl }: CourseCardProps) {
-    const [dominantColor, setDominantColor] = useState<string>('transparent');
-    
-    useEffect(() => {
-        getDominantColor(imageUrl).then(color => {
-            setDominantColor(color);
-        });
-    }, [imageUrl]);
-    
+export function CourseCard({ title, description, teacher, imageUrl }: MinimalCourseType) {
     return (
         <Card className={cn(
             'group',
             "max-w-sm p-0 border-0 rounded-md transition-all duration-300 shadow-none",
             'gap-1',
             "hover:bg-course-bg/40 hover:ring-12 hover:ring-course-bg/40"
-            )}
-            style={{ 
-                '--color-course-bg': dominantColor 
-            } as React.CSSProperties}
+        )}
         >
             <CardHeader className="p-0">
                 <img

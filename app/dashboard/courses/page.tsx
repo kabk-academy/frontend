@@ -43,7 +43,8 @@ const courses: DashboardCourseType[] = [
 
 export default function CoursesPage() {
     return (
-        <div className="px-4 lg:px-6">
+        <div className="py-20 px-4 lg:px-6">
+            <h1 className="text-3xl font-bold mb-4">دوره‌های من</h1>
             <DashboardHorizontalCardCourseList courses={courses} />
         </div>
     )

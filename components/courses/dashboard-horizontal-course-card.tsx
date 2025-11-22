@@ -28,7 +28,7 @@ export function DashboardHorizontalCourseCard({ title, description, teacher, ima
     return (
         <Card className={cn(
             'group',
-            "max-w-4xl w-full h-28 p-4 rounded-md transition-all duration-300 shadow-none",
+            "max-w-4xl w-full h-28 p-4 rounded-md transition-all duration-300 hover:shadow-lg",
             'flex-row items-center gap-3',
         )}
         >
