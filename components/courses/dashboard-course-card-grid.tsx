@@ -1,7 +1,7 @@
+import { CourseCard } from "@/app/lib/definitions";
 import { DashboardCourseCard } from "./dashboard-course-card";
-import { MinimalCourseType } from "@/types/course";
 
-export default function DashboardCourseCardGrid({ courses }: { courses: MinimalCourseType[] }) {
+export default function DashboardCourseCardGrid({ courses }: { courses: CourseCard[] }) {
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {courses.map(course => (

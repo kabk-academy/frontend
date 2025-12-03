@@ -1,8 +1,9 @@
 "use client"
 
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn } from "@/app/lib/utils";
 import { MinimalCourseType } from "@/types/course";
+import Image from "next/image";
 
 export function DashboardCourseCard({ id, title, description, teacher, imageUrl }: MinimalCourseType) {
 
@@ -16,9 +17,11 @@ export function DashboardCourseCard({ id, title, description, teacher, imageUrl 
         )}
         >
             <CardHeader className="p-0">
-                <img
+                <Image
                     src={imageUrl}
                     alt={title}
+                    width={1600}
+                    height={900}
                     className="w-full aspect-video object-cover rounded-md"
                     crossOrigin="anonymous"
                 />

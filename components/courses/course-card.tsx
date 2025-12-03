@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn } from "@/app/lib/utils";
 import { MinimalCourseType } from "@/types/course";
 
 export function CourseCard({ title, description, teacher, imageUrl }: MinimalCourseType) {

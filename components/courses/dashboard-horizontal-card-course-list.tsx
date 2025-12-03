@@ -1,7 +1,7 @@
-import { DashboardCourseType } from "@/types/course";
 import { DashboardHorizontalCourseCard } from "./dashboard-horizontal-course-card";
+import { DashboardEnrolledCourse } from "@/app/lib/definitions";
 
-export default function DashboardHorizontalCardCourseList({ courses }: { courses: DashboardCourseType[] }) {
+export default function DashboardHorizontalCardCourseList({ courses }: { courses: DashboardEnrolledCourse[] }) {
 
     return (
         <div className="flex flex-col gap-4">
