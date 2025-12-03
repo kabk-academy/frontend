@@ -27,19 +27,21 @@ export function NavMain({
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
-          {items.map((item) => (
+          {items.map((item) => {
+            const IconComponent = item.icon
+            return (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton tooltip={item.title} isActive={usePathname() === item.url} asChild
                 className="text-lg"
                 size={`lg`}
               >
                 <Link href={item.url}>
-                  {item.icon && <item.icon className="size-6 group-data-[collapsible=icon]:mr-1"/>}
+                  {IconComponent && <IconComponent className="size-6 group-data-[collapsible=icon]:mr-1"/>}
                   <span>{item.title}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-          ))}
+          )})}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
