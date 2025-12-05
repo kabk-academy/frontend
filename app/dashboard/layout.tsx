@@ -1,19 +1,27 @@
+import { cookies } from "next/headers"
+
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { SiteHeader } from "@/components/layout/site-header"
 import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
+import { useSidebarState } from "@/app/lib/hooks/useSidebarState"
 
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const cookieStore = await cookies()
+  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true"
+ 
+
   return (
     <SidebarProvider
-    dir="rtl"
+      defaultOpen={defaultOpen}
+      dir="rtl"
       style={
         {
           "--sidebar-width": "calc(var(--spacing) * 72)",
