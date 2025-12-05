@@ -3,24 +3,16 @@
 import * as React from "react"
 import {
   IconBulb,
-  IconCamera,
   IconChartBar,
-  IconDashboard,
-  IconDatabase,
-  IconFileAi,
-  IconFileDescription,
-  IconFileWord,
-  IconFolder,
-  IconHelp,
-  IconInnerShadowTop,
   IconLayoutDashboard,
-  IconListDetails,
   IconMapRoute,
   IconReceipt,
-  IconReport,
-  IconSearch,
   IconSettings,
-  IconUsers,
+  IconHelp,
+  IconSearch,
+  IconDatabase,
+  IconReport,
+  IconFileWord,
 } from "@tabler/icons-react"
 
 import { NavDocuments } from "@/components/layout/nav-documents"
@@ -73,54 +65,6 @@ const data = {
       icon: IconChartBar,
     },
   ],
-  navClouds: [
-    {
-      title: "Capture",
-      icon: IconCamera,
-      isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Proposal",
-      icon: IconFileDescription,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: IconFileAi,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-  ],
   navSecondary: [
     {
       title: "تنظیمات",
@@ -140,43 +84,53 @@ const data = {
   ],
   documents: [
     {
-      name: "Data Library",
+      name: "کتابخانه داده‌ها",
       url: "#",
       icon: IconDatabase,
     },
     {
-      name: "Reports",
+      name: "گزارش‌ها",
       url: "#",
       icon: IconReport,
     },
     {
-      name: "Word Assistant",
+      name: "دستیار Word",
       url: "#",
       icon: IconFileWord,
     },
   ],
 }
 
-
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useSession()
-  
+
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar
+      collapsible="icon"
+      {...props}
+    >
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              size={`lg`}
+              size="lg"
               className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
               <a href="/">
-                <Image src={`/kabk.svg`} alt="KABK Academy" width={24} height={24} />
-                <p>
-                  <span aria-hidden="true" className="font-semibold">آکادمی </span>
-                  <span aria-hidden="true" className="font-black">کـــبـــک</span>
+                <Image
+                  src="/kabk.svg"
+                  alt="آکادمی کبک"
+                  width={24}
+                  height={24}
+                />
+                <p dir="rtl">
+                  <span aria-hidden="true" className="font-semibold">
+                    آکادمی{" "}
+                  </span>
+                  <span aria-hidden="true" className="font-black">
+                    کـــبـــک
+                  </span>
                 </p>
                 <p className="sr-only">آکادمی کبک</p>
               </a>
