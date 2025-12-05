@@ -1,5 +1,5 @@
 import { CourseCard } from "@/app/lib/definitions";
-import { DashboardCourseCard } from "./dashboard-course-card";
+import { DashboardCourseCard } from "../../items/dashboard-course-card";
 
 export default function DashboardCourseCardGrid({ courses }: { courses: CourseCard[] }) {
     return (
