@@ -1,5 +1,5 @@
 import { dashboardEnrolledCourses } from "@/app/lib/placeholder-data";
-import DashboardHorizontalCardCourseList from "@/components/courses/dashboard-horizontal-card-course-list";
+import DashboardHorizontalCardCourseList from "@/components/courses/lists/dashboard-horizontal-card-course-list";
 import { DashboardCourseType } from "@/types/course";
 
 export const metadata = {
