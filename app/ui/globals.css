@@ -122,4 +122,24 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  .bg-radial-gradient-primary {
+    background: radial-gradient(
+      circle at 50% 50%,
+      oklch(0.62 0.12 50 / 0.8),
+      oklch(0.62 0.12 50 / 0.4) 40%,
+      oklch(0.62 0.12 50 / 0.1) 70%,
+      transparent 100%
+    );
+  }
+
+  .dark .bg-radial-gradient-primary {
+    background: radial-gradient(
+      circle at 50% 50%,
+      oklch(0.62 0.12 50 / 0.6),
+      oklch(0.62 0.12 50 / 0.3) 40%,
+      oklch(0.62 0.12 50 / 0.05) 70%,
+      transparent 100%
+    );
+  }
 }
