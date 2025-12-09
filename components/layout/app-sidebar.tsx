@@ -31,6 +31,7 @@ import {
 import { ModeToggle } from "@/components/layout/mode-toggle"
 import Image from "next/image"
 import { useSession } from "@/contexts/SessionContext"
+import Link from "next/link"
 
 const data = {
   user: {
@@ -117,14 +118,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               size="lg"
               className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
-              <a href="/">
+              <Link href="/">
                 <Image
                   src="/kabk.svg"
                   alt="آکادمی کبک"
                   width={24}
                   height={24}
                 />
-                <p dir="rtl">
+                <p dir="rtl" aria-hidden="true">
                   <span aria-hidden="true" className="font-semibold">
                     آکادمی{" "}
                   </span>
@@ -133,7 +134,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   </span>
                 </p>
                 <p className="sr-only">آکادمی کبک</p>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
