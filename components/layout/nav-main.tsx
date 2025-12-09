@@ -29,10 +29,11 @@ export function NavMain({
         <SidebarMenu>
           {items.map((item) => {
             const IconComponent = item.icon
+            const isActive = usePathname() === item.url
             return (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title} isActive={usePathname() === item.url} asChild
-                className="text-lg"
+              <SidebarMenuButton tooltip={item.title} isActive={isActive} asChild
+                className={`text-lg font-semibold data-[active=true]:font-semibold`}
                 size={`lg`}
               >
                 <Link href={item.url}>
