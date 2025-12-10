@@ -136,8 +136,8 @@
     background: radial-gradient(
       circle at 50% 50%,
       oklch(0.62 0.12 50 / 0.8),
-      oklch(0.62 0.12 50 / 0.4) 40%,
-      oklch(0.62 0.12 50 / 0.1) 70%,
+      oklch(0.62 0.12 50 / 0.4) 10%,
+      oklch(0.62 0.12 50 / 0.1) 30%,
       transparent 100%
     );
   }
@@ -146,9 +146,20 @@
     background: radial-gradient(
       circle at 50% 50%,
       oklch(0.62 0.12 50 / 0.6),
-      oklch(0.62 0.12 50 / 0.3) 40%,
-      oklch(0.62 0.12 50 / 0.05) 70%,
+      oklch(0.62 0.12 50 / 0.3) 10%,
+      oklch(0.62 0.12 50 / 0.05) 30%,
       transparent 100%
     );
+  }
+}
+
+@layer utilities {
+  @keyframes snow-fall {
+    0% { transform: translateY(0%) translateX(0); }
+    100% { transform: translateY(5000%) translateX(6%); }
+  }
+
+  .animate-snow-fall {
+    animation: snow-fall var(--snow-duration, 10s) linear var(--snow-delay, 0s) infinite;
   }
 }
