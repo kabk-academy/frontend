@@ -1,5 +1,6 @@
 import { apiClient } from "@/app/lib/api-client";
-import { CourseCard } from "@/app/lib/definitions";
+import { CourseCardProps } from "@/app/lib/definitions";
+import { toPersianNumbers } from "@/app/lib/utils";
 
 export async function fetchLatestCourses() {
     try {
@@ -11,12 +12,14 @@ export async function fetchLatestCourses() {
 
         console.log('Latest courses fetched.');
 
-        const response: CourseCard[] = latestCourses.map((course: any) => ({
+        const response: CourseCardProps[] = latestCourses.map((course: any) => ({
             id: course.id,
             title: course.title,
             description: course.description,
-            teacher: course.teachers && course.teachers.length > 0 ? course.teachers[0].full_name : "ناشناخته",
+            teachers: course.teachers,
+            categories: course.categories,
             imageUrl: course.cover_image_url || `https://picsum.photos/1600/900?random=${course.id}`,
+            total_hours: toPersianNumbers(course.total_hours),
         }));
 
         return response;

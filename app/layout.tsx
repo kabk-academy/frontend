@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" suppressHydrationWarning>
+    <html lang="fa" suppressHydrationWarning dir="rtl">
       <body
         className={`${dana.className} antialiased`}
       >

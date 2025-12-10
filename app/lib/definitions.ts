@@ -7,10 +7,20 @@ export type DashboardEnrolledCourse = {
     progress: number;
 }
 
-export type CourseCard = {
+type Teacher = {
+    full_name: string;
+}
+
+type Category = {
+    name: string;
+}
+
+export type CourseCardProps = {
     id: string;
     title: string;
     description: string;
-    teacher: string;
+    teachers: Teacher[];
+    categories?: Category[];
     imageUrl: string;
+    total_hours?: string;
 }
