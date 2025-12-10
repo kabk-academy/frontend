@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { toPersianNumbers } from "@/app/lib/utils";
 
 const categories: { title: string; href: string; description: string }[] = [
     {
@@ -42,15 +43,15 @@ const categories: { title: string; href: string; description: string }[] = [
 
 export default function PublicFooter() {
     return (
-        <footer className="border-t mt-20 py-10 bg-background">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-                <div className="p-6">
-                    <Link href="/" className="flex items-center gap-3 text-xl font-medium">
+        <footer className="border-t mt-20 pt-10 pb-4 bg-background">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="p-6 space-y-4">
+                    <Link href="/" className="flex items-center gap-3 text-2xl font-medium">
                         <Image
                             src="/kabk.svg"
                             alt="آکادمی کبک"
-                            width={28}
-                            height={28}
+                            width={32}
+                            height={32}
                         />
                         <p dir="rtl" aria-hidden="true">
                             <span aria-hidden="true" className="font-semibold">
@@ -99,18 +100,18 @@ export default function PublicFooter() {
                 <nav>
                     <h3 className="font-medium mb-2">تماس با ما</h3>
                     <p>ایمیل:
-                        <Link href="mailto:foroutan.dev@gmail.com" className="hover:underline">
+                        <Link href="mailto:foroutan.dev@gmail.com" className="mr-1 hover:underline">
                             foroutan.dev@gmail.com
                         </Link>
                     </p>
                     <p>تلفن:
-                        <Link href="tel:+1234567890" className="hover:underline">
-                            +1 234 567 890
+                        <Link href="tel:+989123456789" className="mr-1 hover:underline" dir="ltr">
+                            {toPersianNumbers("+98 912 345 6789")}
                         </Link>
                     </p>
                 </nav>
             </div>
-            <div className="text-muted-foreground text-center text-sm">
+            <div className="mt-8 text-muted-foreground text-center text-sm">
                 <p>© {new Date().getFullYear()} آکادمی کبک. تمامی حقوق محفوظ است.</p>
             </div>
         </footer>

@@ -3,8 +3,7 @@
 import * as React from "react"
 import { useEffect, useRef } from "react"
 import Link from "next/link"
-import { CircleCheckIcon, CircleHelpIcon, CircleIcon, HamburgerIcon, LucideHamburger, MenuIcon, SidebarIcon } from "lucide-react"
-
+import { DotSquareIcon, EllipsisVertical, MenuIcon } from "lucide-react"
 import { useIsMobile } from "@/hooks/use-mobile"
 import {
     NavigationMenu,
@@ -16,15 +15,14 @@ import {
     navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import Image from "next/image"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
 import { ModeToggle } from "@/components/layout/mode-toggle"
-import { NavMain } from "@/components/layout/nav-main"
-import { IconBulb, IconChartBar, IconLayoutDashboard, IconMapRoute, IconReceipt } from "@tabler/icons-react"
 import { cn } from "@/app/lib/utils"
-import PublicFooter from "@/components/public/footer/public-footer"
+import { useSession } from "@/contexts/SessionContext"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { IconCreditCard, IconLogout, IconNotification, IconUserCircle } from "@tabler/icons-react"
 
 const categories: { title: string; href: string; description: string }[] = [
     {
@@ -183,18 +181,86 @@ function LogoHeader({ className }: { className?: string }) {
 }
 
 function AuthHeader({ className }: { className?: string }) {
+    const { user } = useSession();
+    const isMobile = useIsMobile();
+
     return (
         <div className={className}>
-            <Button
-                variant="secondary"
-                className="text-sm font-medium mr-2">
-                <Link
-                    href="/login"
-                    className="text-sm font-medium"
-                >
-                    ورود
-                </Link>
-            </Button>
+            {user ? (
+                <DropdownMenu dir="rtl">
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                            size="lg"
+                            variant={`ghost`}
+                            className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                        >
+                            <Avatar className="h-8 w-8 rounded-lg grayscale">
+                                <AvatarImage src={user.avatar} alt={user.name} />
+                                <AvatarFallback className="rounded-lg">{user.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className="grid flex-1 text-right text-sm leading-tight">
+                                <span className="truncate font-medium">{user.name}</span>
+                                <span className="text-muted-foreground truncate text-xs">
+                                    {user.email}
+                                </span>
+                            </div>
+                            <EllipsisVertical className="ml-auto size-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                        className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+                        side={"bottom"}
+                        align="end"
+                        sideOffset={4}
+                    >
+                        <DropdownMenuLabel className="p-0 font-normal">
+                            <div className="flex items-center gap-2 px-1 py-1.5 text-right text-sm">
+                                <Avatar className="h-8 w-8 rounded-lg">
+                                    <AvatarImage src={user.avatar} alt={user.name} />
+                                    <AvatarFallback className="rounded-lg">{user.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div className="grid flex-1 text-right text-sm leading-tight">
+                                    <span className="truncate font-medium">{user.name}</span>
+                                    <span className="text-muted-foreground truncate text-xs">
+                                        {user.email}
+                                    </span>
+                                </div>
+                            </div>
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuGroup>
+                            <DropdownMenuItem>
+                                <IconUserCircle />
+                                حساب کاربری
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <IconCreditCard />
+                                صورتحساب
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <IconNotification />
+                                اعلان‌ها
+                            </DropdownMenuItem>
+                        </DropdownMenuGroup>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>
+                            <IconLogout />
+                            خروج
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            ) : (
+                <Button
+                    variant="secondary"
+                    className="text-sm font-medium mr-2">
+                    <Link
+                        href="/login"
+                        className="text-sm font-medium"
+                    >
+                        ورود
+                    </Link>
+                </Button>
+            )}
         </div>
     );
 }
@@ -283,11 +349,11 @@ export default function PublicSiteHeader() {
     return (
         <header
             className={cn(
-                "sticky top-0 left-0 right-0 z-50 transition-transform duration-300 ease-in-out",
+                "sticky top-0 left-0 right-0 z-50 py-3 bg-background/80 backdrop-blur-2xl transition-transform duration-300 ease-in-out",
                 isVisible ? "translate-y-0" : "-translate-y-full"
             )}
         >
-            <div className="mx-auto flex max-w-7xl items-center justify-between py-3 px-6 lg:px-8 backdrop-blur-2xl bg-background/80">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
                 <LogoHeader className="lg:basis-1/3" />
                 <div className="flex-1 hidden lg:flex items-center gap-6">
                     <NavigationMenuHeader />
