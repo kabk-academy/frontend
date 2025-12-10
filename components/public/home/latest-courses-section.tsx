@@ -17,6 +17,7 @@ export async function LatestCoursesSection() {
                         key={course.id}
                         id={course.id}
                         title={course.title}
+                        slug={course.slug}
                         description={course.description}
                         teachers={course.teachers}
                         categories={course.categories}

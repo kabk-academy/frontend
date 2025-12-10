@@ -6,8 +6,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { CourseCardProps } from "@/app/lib/definitions";
 import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 
-export function CourseCard({ title, description, teachers, categories, imageUrl, total_hours }: CourseCardProps) {
+export function CourseCard({ title, slug, description, teachers, categories, imageUrl, total_hours }: CourseCardProps) {
     return (
         <Card className={cn(
             'group',
@@ -16,33 +17,35 @@ export function CourseCard({ title, description, teachers, categories, imageUrl,
             "hover:bg-course-bg/40 hover:ring-12 hover:ring-course-bg/40"
         )}
         >
-            <CardHeader className="p-0">
-                <img
-                    src={imageUrl}
-                    alt={title}
-                    className="w-full aspect-video object-cover rounded-md"
-                    crossOrigin="anonymous"
-                />
-            </CardHeader>
-            <CardContent className="p-0">
-                <div className="flex items-center gap-2 mb-2">
-                    {categories?.map((category, index) => (
-                        <Badge key={index} variant={`secondary`}>{category.name}</Badge>
+            <Link href={`/courses/${slug}`}>
+                <CardHeader className="p-0">
+                    <img
+                        src={imageUrl}
+                        alt={title}
+                        className="w-full aspect-video object-cover rounded-md"
+                        crossOrigin="anonymous"
+                    />
+                </CardHeader>
+                <CardContent className="p-0">
+                    <div className="flex items-center gap-2 mb-2">
+                        {categories?.map((category, index) => (
+                            <Badge key={index} variant={`secondary`}>{category.name}</Badge>
+                        ))}
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2 line-clamp-2">{title}</h3>
+                    <div className="text-muted-foreground text-sm">{teachers.map((teacher, index) => (
+                        <span key={index}>{teacher.full_name}{index < teachers.length - 1 ? " • " : ""}</span>
                     ))}
-                </div>
-                <h3 className="text-xl font-semibold mb-2 line-clamp-2">{title}</h3>
-                <div className="text-muted-foreground text-sm">{teachers.map((teacher, index) => (
-                    <span key={index}>{teacher.full_name}{index < teachers.length - 1 ? " • " : ""}</span>
-                ))}
-                </div>
-            </CardContent>
-            <CardFooter className="p-0 mt-2 justify-start">
-                <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Clock size={12} />
-                    {total_hours}
-                    {" "}ساعت
-                </p>
-            </CardFooter>
+                    </div>
+                </CardContent>
+                <CardFooter className="p-0 mt-2 justify-start">
+                    <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <Clock size={12} />
+                        {total_hours}
+                        {" "}ساعت
+                    </p>
+                </CardFooter>
+            </Link>
         </Card>
     );
 }

@@ -18,6 +18,7 @@ type Category = {
 export type CourseCardProps = {
     id: string;
     title: string;
+    slug: string;
     description: string;
     teachers: Teacher[];
     categories?: Category[];
