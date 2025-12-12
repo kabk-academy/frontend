@@ -22,7 +22,7 @@ export async function LatestCoursesSection() {
                         teachers={course.teachers}
                         categories={course.categories}
                         imageUrl={course.imageUrl}
-                        total_hours={course.total_hours}
+                        totalHours={course.totalHours}
                     />
                 ))}
             </div>
