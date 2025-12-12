@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 export default function Home() {
   return (
-    <main className="max-w-7xl mx-auto space-y-8 px-4 md:px-6 lg:px-8">
+    <main className="container">
       <HeroSection />
       <hr />
       <Suspense fallback={<LatestCoursesSectionSkeleton />}>
