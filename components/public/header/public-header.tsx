@@ -15,7 +15,7 @@ import {
     navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import Image from "next/image"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { ModeToggle } from "@/components/layout/mode-toggle"
 import { cn } from "@/app/lib/utils"
@@ -274,6 +274,7 @@ function MobileMenuHeader() {
                 </Button>
             </SheetTrigger>
             <SheetContent side="right" className="[&>button]:hidden" dir="rtl">
+                <SheetTitle></SheetTitle>
                 <nav className="flex flex-col gap-4 pt-8 pr-8">
                     <Link href="/" className="text-sm font-medium hover:underline">
                         صفحه اصلی
