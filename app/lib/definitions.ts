@@ -71,3 +71,100 @@ export type CourseListResponse = {
     content: Array<CourseCardProps | RoadmapProps>;
     metadata: CourseListMetadata;
 }
+
+export type Tag = {
+    id: number;
+    name: string;
+    slug: string;
+}
+
+export type Attribute = {
+    id: number;
+    name: string;
+    value: string;
+    icon: string;
+}
+
+export type TeacherDetail = {
+    id: number;
+    full_name: string;
+    avatar_url: string | null;
+    biography: string;
+    number_of_courses: number;
+}
+
+export type OrganizerDetail = {
+    id: number;
+    name: string;
+    slug: string;
+    organization_logo_url: string | null;
+    organization_description: string;
+}
+
+export type Episode = {
+    id: number;
+    title: string;
+    description: string;
+    type: "file" | "text" | "video";
+    order: number;
+    duration: string | null;
+    file_size: number | null;
+    thumbnail: string | null;
+    content_url: string | null;
+    status: string;
+    published_at: string;
+    chapter: number;
+    course: number;
+    is_free: boolean;
+}
+
+export type Chapter = {
+    id: number;
+    title: string;
+    number: number;
+    episodes: Episode[];
+}
+
+export type RelatedCourse = {
+    id: number;
+    title: string;
+    latin_title: string;
+    slug: string;
+    cover_image_url: string | null;
+    description: string;
+    excerpt: string;
+    total_hours: string;
+    published_at: string;
+    teachers: TeacherDetail[];
+    organizers: OrganizerDetail[];
+    categories: Category[];
+    attributes: Attribute[];
+    status: string;
+}
+
+export type CourseDetail = {
+    id: number;
+    title: string;
+    latin_title?: string;
+    slug: string;
+    cover_image_url: string;
+    description: string;
+    excerpt: string;
+    intro_video_link: string;
+    total_hours: string;
+    published_at: string;
+    teachers: TeacherDetail[];
+    organizers: OrganizerDetail[];
+    categories: Category[];
+    tags: Tag[];
+    attributes: Attribute[];
+    chapters: Chapter[];
+    status: string;
+    is_enrolled: boolean;
+    is_accessible_via_subscription: boolean;
+}
+
+export type CourseDetailsResponse = {
+    course: CourseDetail;
+    related_courses: RelatedCourse[];
+}
