@@ -12,7 +12,7 @@ export function CourseCard({ title, slug, teachers, categories, imageUrl, totalH
     return (
         <Card className={cn(
             'group',
-            "h-fit p-2 rounded-lg transition-all duration-300 shadow-none",
+            "p-2 rounded-lg transition-all duration-300 shadow-none",
             'gap-1',
             "hover:bg-course-bg/40 hover:ring-12 hover:ring-course-bg/40"
         )}
