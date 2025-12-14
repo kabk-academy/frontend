@@ -1,7 +1,6 @@
 import { apiClient } from "@/app/lib/api-client";
 import { CourseCardProps } from "@/app/lib/definitions";
 import { toPersianNumbers } from "@/app/lib/utils";
-import { sl } from "zod/v4/locales";
 
 export async function fetchLatestCourses() {
     try {
