@@ -21,15 +21,15 @@ export default function LoadingSkeleton() {
                                 <h2 id="information-heading" className="sr-only">
                                     اطلاعات دوره
                                 </h2>
-                                <p className="mt-2 text-sm text-muted-foreground">
+                                <div className="mt-2 text-sm text-muted-foreground">
                                     <Skeleton className="h-5 w-24 rounded-md" />
-                                </p>
+                                </div>
                             </div>
                         </div>
 
-                        <p className="mt-6 text-muted-foreground">
+                        <div className="mt-6 text-muted-foreground">
                             <Skeleton className="h-6 w-32 rounded-md mb-4" />
-                        </p>
+                        </div>
 
                         <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
                             <Button

@@ -138,64 +138,60 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <div>
               <h3 className="text-sm font-medium text-foreground">
                 {courseDetails.course.teachers.length > 1 ? 'مدرسین' : 'مدرس'}
-                </h3>
-              <p className="mt-4 text-sm text-muted-foreground">
-                <ul role="list" className="list-disc space-y-1 pr-5 text-sm/6 text-muted-foreground marker:text-muted-foreground">
-                  {courseDetails.course.teachers.map((teacher, index) => (
-                    <li key={index}>
-                      <h4 className='font-semibold text-foreground'>
-                        {teacher.full_name}
-                      </h4>
-                      <p>
-                        {teacher.biography}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </p>
+              </h3>
+              <ul role="list" className="list-disc space-y-1 pr-5 text-sm/6 text-muted-foreground marker:text-muted-foreground">
+                {courseDetails.course.teachers.map((teacher, index) => (
+                  <li key={index}>
+                    <h4 className='font-semibold text-foreground'>
+                      {teacher.full_name}
+                    </h4>
+                    <p>
+                      {teacher.biography}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
               <h3 className="text-sm font-medium text-foreground">
                 {courseDetails.course.organizers.length > 1 ? 'برگزارکنندگان' : 'برگزارکننده'}
-                </h3>
-              <p className="mt-4 text-sm text-muted-foreground">
-                <ul role="list" className="list-disc space-y-1 pr-5 text-sm/6 text-muted-foreground marker:text-muted-foreground">
-                  {courseDetails.course.organizers.map((organizer, index) => (
-                    <li key={index}>
-                      <h4 className='font-semibold text-foreground'>
-                        {organizer.name}
-                      </h4>
-                      <p>
-                        {organizer.organization_description}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </p>
+              </h3>
+              <ul role="list" className="list-disc space-y-1 pr-5 text-sm/6 text-muted-foreground marker:text-muted-foreground">
+                {courseDetails.course.organizers.map((organizer, index) => (
+                  <li key={index}>
+                    <h4 className='font-semibold text-foreground'>
+                      {organizer.name}
+                    </h4>
+                    <p>
+                      {organizer.organization_description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
               <h3 className="text-sm font-medium text-foreground">
                 {courseDetails.course.categories.length > 1 ? 'دسته‌بندی‌ها' : 'دسته‌بندی'}
-                </h3>
-                <ul role="list" className="mt-4 flex items-center space-x-6 text-sm text-muted-foreground">
-                  {courseDetails.course.categories.map((category, index) => (
-                      <span key={index}>
-                        {category.name}
-                      </span>
-                  ))}
-                </ul>
+              </h3>
+              <ul role="list" className="mt-4 flex items-center space-x-6 text-sm text-muted-foreground">
+                {courseDetails.course.categories.map((category, index) => (
+                  <span key={index}>
+                    {category.name}
+                  </span>
+                ))}
+              </ul>
             </div>
             <div>
               <h3 className="text-sm font-medium text-foreground">
                 {courseDetails.course.tags.length > 1 ? 'برچسب‌ها' : 'برچسب'}
-                </h3>
-                <ul role="list" className="mt-4 flex items-center space-x-6 text-sm text-muted-foreground">
-                  {courseDetails.course.tags.map((tag, index) => (
-                    <span key={index}>
-                      #{tag.name}
-                    </span>
-                  ))}
-                </ul>
+              </h3>
+              <ul role="list" className="mt-4 flex items-center space-x-6 text-sm text-muted-foreground">
+                {courseDetails.course.tags.map((tag, index) => (
+                  <span key={index}>
+                    #{tag.name}
+                  </span>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
