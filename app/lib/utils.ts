@@ -10,6 +10,34 @@ export function toPersianNumbers(str: string): string {
   return str.replace(/[0-9]/g, (digit) => persianDigits[parseInt(digit)]);
 }
 
+export function formatDate(dateStr: string): string {
+  // desired format: 
+  // چهارشنبه، ۲۹ مرداد ۱۴۰۵ ساعت ۱۷:۰۰
+  const date = new Date(dateStr);
+  const formatter = new Intl.DateTimeFormat("fa-IR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  // formatter yields something like: "چهارشنبه، ۲۹ مرداد ۱۴۰۵، ۱۷:۰۰"
+  // replace the final comma before the time with " ساعت "
+  const formatted = formatter.format(date);
+  return formatted.replace(/،\s*([^،]+)$/, " ساعت $1");
+}
+
+export function toPersianDate(dateString: string): string {
+  const date = new Date(dateString)
+  return new Intl.DateTimeFormat('fa-IR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(date)
+}
+
 export async function getDominantColor(imageUrl: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image();
