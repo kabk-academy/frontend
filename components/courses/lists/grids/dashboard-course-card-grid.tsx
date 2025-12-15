@@ -1,4 +1,4 @@
-import { CourseCardProps } from "@/lib/definitions";
+import { CourseCardProps } from "@/types";
 import { DashboardCourseCard } from "../../items/dashboard-course-card";
 
 export default function DashboardCourseCardGrid({ courses }: { courses: CourseCardProps[] }) {

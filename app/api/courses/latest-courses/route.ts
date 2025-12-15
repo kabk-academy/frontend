@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/api-client";
-import { CourseCardProps } from "@/lib/definitions";
+import { CourseCardProps } from "@/types";
 import { toPersianNumbers } from "@/lib/utils";
 
 export async function fetchLatestCourses() {
@@ -8,7 +8,7 @@ export async function fetchLatestCourses() {
 
         await new Promise((resolve) => setTimeout(resolve, 3000)); // Simulate network delay
 
-        const latestCourses = await apiClient("courses/etc/latest-courses/");
+        const latestCourses = await apiClient.get("courses/etc/latest-courses/");
 
         console.log('Latest courses fetched.');
 

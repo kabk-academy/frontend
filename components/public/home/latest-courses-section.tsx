@@ -1,12 +1,13 @@
-import { fetchLatestCourses } from "@/app/api/courses/latest-courses/route";
-import { CourseCardProps } from "@/lib/definitions";
+import { CourseCardProps } from "@/types";
 import { CourseCard, CourseCardSkeleton } from "@/components/courses/items/course-card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 
+import { coursesService } from "@/services/content/courses.services";
+
 export async function LatestCoursesSection() {
-    const LatestCourses = await fetchLatestCourses();
+    const LatestCourses = await coursesService.getLatestCourses();
 
     return (
         <section className="flex flex-col gap-y-8" id="latest-courses">

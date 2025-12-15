@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/api-client";
-import { CourseCardProps, CourseDetailsResponse } from "@/lib/definitions";
+import { CourseCardProps, CourseDetailsResponse } from "@/types";
 import { toPersianNumbers } from "@/lib/utils";
 
 export async function fetchCourseDetails(slug: string): Promise<CourseDetailsResponse> {
@@ -8,7 +8,7 @@ export async function fetchCourseDetails(slug: string): Promise<CourseDetailsRes
 
         await new Promise((resolve) => setTimeout(resolve, 3000)); // Simulate network delay
 
-        const courseDetails = await apiClient(`courses/${slug}/`);
+        const courseDetails = await apiClient.get(`courses/${slug}/`);
         console.log('course fetched.');
 
         const response: CourseDetailsResponse = {

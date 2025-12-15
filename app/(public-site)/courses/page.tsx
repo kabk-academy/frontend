@@ -3,7 +3,8 @@ import { Filters } from "./components/filters";
 import { CourseGrid } from "./components/course-grid";
 import { CoursePagination } from "./components/course-pagination";
 import { SortSelect } from "./components/sort-select";
-import { fetchCourses, CourseFilters } from "@/app/api/courses/route";
+import { CourseFilters } from "@/types";
+import { coursesService } from "@/services/content/courses.services";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 type SearchParams = {
@@ -15,7 +16,7 @@ type SearchParams = {
 };
 
 export const metadata = {
-    title: 'دوره‌ها | آکادمی کلبک',
+    title: 'دوره‌ها',
     description: 'تمام دوره‌های آموزشی ارائه شده توسط آکادمی کلبک را در این صفحه مشاهده کنید.',
 };
 
@@ -34,8 +35,8 @@ export default async function CoursesPage({
         page: params.page ? parseInt(params.page) : undefined,
     };
 
-    const data = await fetchCourses(filters);
-
+    const data = await coursesService.getCourses(filters);
+    console.log("Courses page data:", data.results.content);
 
     return (
         <main className="container">
@@ -53,7 +54,7 @@ export default async function CoursesPage({
                         </SheetTrigger>
                         <SheetContent className="z-50">
                             <Filters
-                                metadata={data.metadata}
+                                metadata={data.results.metadata}
                                 currentFilters={{
                                     category: params.category,
                                     organizer: params.organizer,
@@ -73,7 +74,7 @@ export default async function CoursesPage({
 
                 <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
                     <Filters
-                        metadata={data.metadata}
+                        metadata={data.results.metadata}
                         currentFilters={{
                             category: params.category,
                             organizer: params.organizer,
@@ -82,7 +83,7 @@ export default async function CoursesPage({
                         className="hidden md:block"
                     />
                     {/* Product grid */}
-                    <CourseGrid items={data.content} />
+                    <CourseGrid items={data.results.content} />
                 </div>
 
                 <div className="w-full" dir="ltr">

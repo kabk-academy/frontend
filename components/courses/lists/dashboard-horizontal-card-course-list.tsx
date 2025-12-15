@@ -1,5 +1,5 @@
 import { DashboardHorizontalCourseCard } from "../items/dashboard-horizontal-course-card";
-import { DashboardEnrolledCourse } from "@/lib/definitions";
+import { DashboardEnrolledCourse } from "@/types";
 
 export default function DashboardHorizontalCardCourseList({ courses }: { courses: DashboardEnrolledCourse[] }) {
 

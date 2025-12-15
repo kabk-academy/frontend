@@ -1,19 +1,9 @@
 "use client"
 
+import { SessionContextType, User } from '@/types'
 import React, { createContext, useContext, ReactNode } from 'react'
 
-export interface User {
-  id: string
-  name: string
-  email: string
-  avatar: string
-  role: string
-}
 
-interface SessionContextType {
-  user: User | null
-  isAuthenticated: boolean
-}
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined)
 
@@ -22,6 +12,7 @@ const STATIC_USER: User = {
   id: "1",
   name: "محمد فروتن",
   email: "foroutan@kabk.academy",
+  phone: "09123456789",
   avatar: "/avatars/default.jpg",
   role: "student"
 }

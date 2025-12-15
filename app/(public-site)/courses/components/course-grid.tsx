@@ -1,6 +1,6 @@
 "use client";
 
-import { CourseCardProps, RoadmapProps } from "@/lib/definitions";
+import { CourseCardProps, RoadmapProps } from "@/types";
 import { CourseCard } from "@/components/courses/items/course-card";
 import { RoadmapCard } from "@/components/courses/items/roadmap-card";
 

@@ -1,37 +1,70 @@
-const API_BASE_URL = process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL
+import { ApiError } from "@/types";
 
-interface FetchOptions extends RequestInit {
-  token?: string
-}
+/**
+ * Client-side API client for use in Client Components
+ * Automatically sends httpOnly cookies with requests
+ */
+class ApiClient {
+  private baseURL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 
-export async function apiClient<T>(
-  endpoint: string,
-  options: FetchOptions = {}
-): Promise<T> {
-  const { token, ...fetchOptions } = options
-
-  const headers: { [key: string]: string } = {
-    'Content-Type': 'application/json',
-    ...(fetchOptions.headers as { [key: string]: string }),
-  }
-
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`
-  }
-
-  try {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      ...fetchOptions,
-      headers,
-    })
-
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status}`)
+  private async request<T>(
+    endpoint: string,
+    options?: RequestInit
+  ): Promise<T> {
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+      ...(options?.headers as { [key: string]: string }),
     }
 
-    return await response.json()
-  } catch (error) {
-    console.error('API request failed:', error)
-    throw error
+    const response = await fetch(`${this.baseURL}${endpoint}`, {
+      ...options,
+      headers,
+      credentials: 'include', // Important: send cookies with requests
+    })
+
+      if (!response.ok) {
+        const error: ApiError = await response.json().catch(() => ({
+          detail: "An error occurred",
+        }));
+        throw new Error(error.detail );
+      }
+
+      return response.json() as Promise<T>;
+  }
+
+  public async get<T>(endpoint: string): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'GET',
+    });
+  }
+  
+  public async post<T>(
+    endpoint: string,
+    body?: unknown,
+  ): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    });
+  }
+
+  public async patch<T>(
+    endpoint: string,
+    body?: unknown,
+  ): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    });
+  }
+
+  public async delete<T>(
+    endpoint: string,
+  ): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'DELETE',
+    });
   }
 }
+
+export const apiClient = new ApiClient();

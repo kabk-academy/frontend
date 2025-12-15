@@ -1,14 +1,6 @@
 import { apiClient } from "@/lib/api-client";
-import { CourseCardProps, RoadmapProps, CourseListResponse, CategoryMeta, OrganizerMeta, ContentTypeMeta } from "@/lib/definitions";
+import { CourseCardProps, RoadmapProps, CourseListResponse, CategoryMeta, OrganizerMeta, ContentTypeMeta, CourseFilters } from "@/types";
 import { toPersianNumbers } from "@/lib/utils";
-
-export type CourseFilters = {
-    category?: string | string[];
-    organizer?: string | string[];
-    type?: string | string[];
-    sort?: string;
-    page?: number;
-};
 
 type ApiResponse = {
     count: number;
@@ -51,7 +43,7 @@ export async function fetchCourses(filters?: CourseFilters): Promise<CourseListR
         const queryString = params.toString();
         const endpoint = queryString ? `courses/?${queryString}` : 'courses/';
 
-        const data: ApiResponse = await apiClient(endpoint);
+        const data: ApiResponse = await apiClient.get(endpoint);
 
         const content: Array<CourseCardProps | RoadmapProps> = data.results.content.map((item: any, index: number) => {
             const base = {

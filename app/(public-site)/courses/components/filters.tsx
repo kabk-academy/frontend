@@ -1,6 +1,6 @@
 "use client";
 
-import { CourseListMetadata } from "@/lib/definitions";
+import { CourseListMetadata } from "@/types";
 import { Accordion, AccordionItem, AccordionContent, AccordionTrigger } from "@/components/ui/accordion"
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldGroup } from "@/components/ui/field";
