@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@/app/ui/globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { SessionWrapper } from "@/contexts/Session-wrapper";
+import { SessionWrapper } from "@/contexts/session-wrapper";
 import { dana } from "./ui/fonts";
 
 export const metadata: Metadata = {
