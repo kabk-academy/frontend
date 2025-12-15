@@ -3,6 +3,7 @@ import { getAccessToken } from '@/lib/auth-utils'
 import { SessionProvider } from './session-context'
 import { ReactNode } from 'react'
 import { serverApiClient } from '@/lib/server-api-client'
+import { cookies } from 'next/headers'
 
 export async function SessionWrapper({ children }: { children: ReactNode }) {
   const accessToken = await getAccessToken()
@@ -39,9 +40,11 @@ export async function SessionWrapper({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       console.error('Failed to fetch user data:', error)
+      // If token refresh failed, clear the invalid tokens
+      const cookieStore = await cookies()
+      cookieStore.delete('access_token')
+      cookieStore.delete('refresh_token')
     }
-  } else {
-    console.log('SessionWrapper - No access token, skipping user fetch')
   }
 
   return (

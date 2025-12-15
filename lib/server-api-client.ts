@@ -23,19 +23,78 @@ export class ServerApiClient {
     return headers;
   }
 
+  private async refreshAccessToken(): Promise<boolean> {
+    try {
+      const cookieStore = await cookies();
+      const refreshToken = cookieStore.get('refresh_token')?.value;
+
+      if (!refreshToken) {
+        return false;
+      }
+
+      const response = await fetch(`${BACKEND_URL}auth/token/refresh/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: refreshToken }),
+      });
+
+      if (!response.ok) {
+        return false;
+      }
+
+      const data = await response.json();
+      const newAccessToken = data.access_token || data.access;
+
+      if (!newAccessToken) {
+        return false;
+      }
+
+      // Update access token cookie
+      cookieStore.set('access_token', newAccessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24,
+        path: '/',
+      });
+
+      return true;
+    } catch (error) {
+      console.error('Token refresh failed:', error);
+      return false;
+    }
+  }
+
   async request<T>(
     endpoint: string,
     options?: RequestInit
   ): Promise<T> {
     const headers = await this.getAuthHeaders();
     
-    const response = await fetch(`${BACKEND_URL}${endpoint}`, {
+    let response = await fetch(`${BACKEND_URL}${endpoint}`, {
       ...options,
       headers: {
         ...headers,
         ...(options?.headers as { [key: string]: string }),
       },
     });
+
+    // If we get 401, try to refresh token and retry once
+    if (response.status === 401) {
+      const refreshed = await this.refreshAccessToken();
+      
+      if (refreshed) {
+        // Retry the request with new token
+        const newHeaders = await this.getAuthHeaders();
+        response = await fetch(`${BACKEND_URL}${endpoint}`, {
+          ...options,
+          headers: {
+            ...newHeaders,
+            ...(options?.headers as { [key: string]: string }),
+          },
+        });
+      }
+    }
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({

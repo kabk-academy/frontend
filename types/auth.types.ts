@@ -1,3 +1,13 @@
+export interface SignUpCredentials {
+  firstName: string;
+  lastName: string;
+  email?: string;
+  phone?: string;
+  username?: string;
+  password: string;
+  confirmPassword: string;
+}
+
 export interface LoginCredentials {
   email?: string;
   phone?: string;

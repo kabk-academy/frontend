@@ -55,12 +55,64 @@ export async function loginAction(
 
 export async function logoutAction() {
   'use server'
-  
+
   try {
     await authService.logout()
   } catch (error) {
     console.error('Logout failed:', error)
   }
-  
+
   redirect('/')
+}
+
+export async function signupAction(
+  _previousState: string | null,
+  formData: FormData
+): Promise<string | null> {
+  try {
+    console.log('Signup formData:', formData)
+    const firstName = formData.get('firstName') as string
+    const lastName = formData.get('lastName') as string
+    const email = formData.get('email') as string
+    const phone = formData.get('phone') as string
+    const password = formData.get('password') as string
+    const confirmPassword = formData.get('confirmPassword') as string
+
+    // random username generator
+    const username = `user-${Math.floor(Math.random() * 1000000)}`
+
+    // Validate inputs
+    if (!firstName || !lastName || !password || !confirmPassword) {
+      return 'لطفا تمامی فیلدهای الزامی را پر کنید'
+    }
+
+    if (!email && !phone) {
+      return 'لطفا حداقل یک روش تماس (ایمیل یا تلفن) را وارد کنید'
+    }
+
+    if (password !== confirmPassword) {
+      return 'رمز عبور و تکرار آن مطابقت ندارند'
+    }
+
+    const credentials = {
+      firstName,
+      lastName,
+      email: email || undefined,
+      phone: phone || undefined,
+      username,
+      password,
+      confirmPassword,
+    }
+
+    await authService.signup(credentials)
+  } catch (error) {
+    console.error('Signup failed:', error)
+    if (error instanceof Error) {
+      return error.message
+    }
+    return 'ثبت‌نام ناموفق. لطفا اطلاعات خود را بررسی کنید.'
+  }
+
+  // Redirect after signup (outside try-catch to avoid catching Next.js redirect)
+  redirect('/dashboard')
 }

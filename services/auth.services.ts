@@ -1,10 +1,49 @@
 // services/auth.service.ts
-import { LoginCredentials, AuthResponse } from '@/types';
+import { LoginCredentials, AuthResponse, SignUpCredentials } from '@/types';
 import { cookies } from 'next/headers';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 
 export const authService = {
+  async signup(credentials: SignUpCredentials) {
+    try {
+      // Call Django backend directly
+      const response = await fetch(`${BACKEND_URL}auth/signup/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.detail || 'Signup failed');
+      }
+
+      const data: AuthResponse = await response.json();
+
+      // Set httpOnly cookies
+      const cookieStore = await cookies();
+      
+      await cookieStore.set('access_token', data.access_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24, // 1 day
+        path: '/',
+      });
+
+      await cookieStore.set('refresh_token', data.refresh_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+        path: '/',
+      });
+    } catch (error) {
+      console.error('Signup error:', error);
+      throw error;
+    }
+  },
+
   async login(credentials: LoginCredentials) {
     try {
       // Call Django backend directly
@@ -21,8 +60,6 @@ export const authService = {
 
       const data: AuthResponse = await response.json();
 
-      console.log('Auth service - Full response from Django:', JSON.stringify(data, null, 2))
-      console.log('Auth service - Login successful, setting cookies...')
 
       // Set httpOnly cookies
       const cookieStore = await cookies();
@@ -43,8 +80,6 @@ export const authService = {
         path: '/',
       });
 
-      console.log('Auth service - Cookies set successfully')
-      console.log('Auth service - Access token set:', data.access_token ? 'yes' : 'no')
 
       return data;
     } catch (error) {
@@ -88,17 +123,22 @@ export const authService = {
       const response = await fetch(`${BACKEND_URL}auth/token/refresh/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refresh: refreshToken }),
+        body: JSON.stringify({ refresh_token: refreshToken }),
       });
 
       if (!response.ok) {
         throw new Error('Token refresh failed');
       }
 
-      const data: { access: string } = await response.json();
+      const data = await response.json();
+      const newAccessToken = data.access_token || data.access;
+
+      if (!newAccessToken) {
+        throw new Error('No access token in refresh response');
+      }
 
       // Update access token cookie
-      cookieStore.set('access_token', data.access, {
+      cookieStore.set('access_token', newAccessToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
