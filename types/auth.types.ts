@@ -1,21 +1,31 @@
 export interface LoginCredentials {
-  identifier: string;
+  email?: string;
+  phone?: string;
+  username?: string;
   password: string;
 }
 
 export interface AuthResponse {
-  access: string;
-  refresh: string;
-  user: {
+  access_token: string;
+  refresh_token: string;
+  message?: string;
+  user?: {
     id: number;
     username: string;
     email: string;
+  };
+  user_data?: {
+    email: string;
+    phone: string;
+    full_name: string;
+    image: string | null;
   };
 }
 
 export interface User {
   id: string;
-  name: string;
+  fullName: string;
+  username?: string;
   email: string;
   phone: string;
   avatar?: string;

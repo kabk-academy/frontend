@@ -23,6 +23,7 @@ import { useSession } from "@/contexts/session-context"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { IconCreditCard, IconLogout, IconNotification, IconUserCircle } from "@tabler/icons-react"
+import { logoutAction } from "@/lib/auth-actions"
 
 const categories: { title: string; href: string; description: string }[] = [
     {
@@ -195,11 +196,11 @@ function AuthHeader({ className }: { className?: string }) {
                             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         >
                             <Avatar className="h-8 w-8 rounded-lg grayscale">
-                                <AvatarImage src={user.avatar} alt={user.name} />
-                                <AvatarFallback className="rounded-lg">{user.name.charAt(0)}</AvatarFallback>
+                                <AvatarImage src={user.avatar} alt={user.fullName} />
+                                <AvatarFallback className="rounded-lg">{user.fullName.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="grid flex-1 text-right text-sm leading-tight">
-                                <span className="truncate font-medium">{user.name}</span>
+                                <span className="truncate font-medium">{user.fullName}</span>
                                 <span className="text-muted-foreground truncate text-xs">
                                     {user.email}
                                 </span>
@@ -216,11 +217,11 @@ function AuthHeader({ className }: { className?: string }) {
                         <DropdownMenuLabel className="p-0 font-normal">
                             <div className="flex items-center gap-2 px-1 py-1.5 text-right text-sm">
                                 <Avatar className="h-8 w-8 rounded-lg">
-                                    <AvatarImage src={user.avatar} alt={user.name} />
-                                    <AvatarFallback className="rounded-lg">{user.name.charAt(0)}</AvatarFallback>
+                                    <AvatarImage src={user.avatar} alt={user.fullName} />
+                                    <AvatarFallback className="rounded-lg">{user.fullName.charAt(0)}</AvatarFallback>
                                 </Avatar>
                                 <div className="grid flex-1 text-right text-sm leading-tight">
-                                    <span className="truncate font-medium">{user.name}</span>
+                                    <span className="truncate font-medium">{user.fullName}</span>
                                     <span className="text-muted-foreground truncate text-xs">
                                         {user.email}
                                     </span>
@@ -243,7 +244,7 @@ function AuthHeader({ className }: { className?: string }) {
                             </DropdownMenuItem>
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => logoutAction()}>
                             <IconLogout />
                             خروج
                         </DropdownMenuItem>

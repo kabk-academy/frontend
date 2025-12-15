@@ -1,30 +1,115 @@
 // services/auth.service.ts
-import { apiClient } from '@/lib/api-client';
 import { LoginCredentials, AuthResponse } from '@/types';
+import { cookies } from 'next/headers';
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 
 export const authService = {
   async login(credentials: LoginCredentials) {
-    // Call Next.js API route which handles Django backend call and sets httpOnly cookies
-    const response = await apiClient.post<AuthResponse>(
-      '/api/auth/login',
-      credentials
-    );
-    
-    return response;
+    try {
+      // Call Django backend directly
+      const response = await fetch(`${BACKEND_URL}auth/login-via-password/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.detail || 'Login failed');
+      }
+
+      const data: AuthResponse = await response.json();
+
+      console.log('Auth service - Full response from Django:', JSON.stringify(data, null, 2))
+      console.log('Auth service - Login successful, setting cookies...')
+
+      // Set httpOnly cookies
+      const cookieStore = await cookies();
+      
+      await cookieStore.set('access_token', data.access_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24, // 1 day
+        path: '/',
+      });
+
+      await cookieStore.set('refresh_token', data.refresh_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+        path: '/',
+      });
+
+      console.log('Auth service - Cookies set successfully')
+      console.log('Auth service - Access token set:', data.access_token ? 'yes' : 'no')
+
+      return data;
+    } catch (error) {
+      console.error('Login error:', error);
+      throw error;
+    }
   },
 
   async logout() {
-    // Call Next.js API route which handles Django backend call and clears cookies
-    await apiClient.post('/api/auth/logout', {});
+    try {
+      const cookieStore = await cookies();
+      const refreshToken = cookieStore.get('refresh_token')?.value;
+
+      // Call Django backend logout
+      if (refreshToken) {
+        await fetch(`${BACKEND_URL}auth/logout/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh: refreshToken }),
+        });
+      }
+
+      // Clear cookies
+      cookieStore.delete('access_token');
+      cookieStore.delete('refresh_token');
+    } catch (error) {
+      console.error('Logout error:', error);
+      throw error;
+    }
   },
 
   async refreshToken() {
-    // Call Next.js API route which handles Django backend call and updates cookies
-    const response = await apiClient.post<{ access: string }>(
-      '/api/auth/refresh',
-      {}
-    );
-    
-    return response;
+    try {
+      const cookieStore = await cookies();
+      const refreshToken = cookieStore.get('refresh_token')?.value;
+
+      if (!refreshToken) {
+        throw new Error('No refresh token available');
+      }
+
+      const response = await fetch(`${BACKEND_URL}auth/token/refresh/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh: refreshToken }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Token refresh failed');
+      }
+
+      const data: { access: string } = await response.json();
+
+      // Update access token cookie
+      cookieStore.set('access_token', data.access, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24,
+        path: '/',
+      });
+
+      return data;
+    } catch (error) {
+      console.error('Token refresh error:', error);
+      throw error;
+    }
   },
 };

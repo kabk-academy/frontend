@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/sidebar"
 import { ModeToggle } from "@/components/layout/mode-toggle"
 import Image from "next/image"
-import { useSession } from "@/contexts/SessionContext"
+import { useSession } from "@/contexts/session-context"
 import Link from "next/link"
 
 const data = {
@@ -146,7 +146,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       <SidebarFooter>
         <ModeToggle />
-        <NavUser user={user || data.user} />
+        <NavUser user={user} />
       </SidebarFooter>
     </Sidebar>
   )

@@ -3,9 +3,28 @@ import { ApiError } from "@/types";
 /**
  * Client-side API client for use in Client Components
  * Automatically sends httpOnly cookies with requests
+ * 
+ * Routes starting with /api/auth/ go to Next.js (relative path)
+ * Other routes go to Django backend (with NEXT_PUBLIC_API_BASE_URL)
  */
 class ApiClient {
   private baseURL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
+
+  private isNextjsRoute(endpoint: string): boolean {
+    return endpoint.startsWith('/api/auth/');
+  }
+
+  private getFullURL(endpoint: string): string {
+    if (this.isNextjsRoute(endpoint)) {
+      // Next.js routes need absolute URL in Server Components/Actions
+      const baseUrl = process.env.NEXTAUTH_URL || 
+                      process.env.VERCEL_URL || 
+                      'http://localhost:3000';
+      return `${baseUrl}${endpoint}`;
+    }
+    // Django backend routes use base URL
+    return `${this.baseURL}${endpoint}`;
+  }
 
   private async request<T>(
     endpoint: string,
@@ -16,7 +35,10 @@ class ApiClient {
       ...(options?.headers as { [key: string]: string }),
     }
 
-    const response = await fetch(`${this.baseURL}${endpoint}`, {
+    const url = this.getFullURL(endpoint);
+    console.log('API Request:', url);
+
+    const response = await fetch(url, {
       ...options,
       headers,
       credentials: 'include', // Important: send cookies with requests
