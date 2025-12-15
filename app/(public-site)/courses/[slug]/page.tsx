@@ -1,13 +1,13 @@
 import { Instagram, Linkedin, Twitter } from 'lucide-react'
 import { toPersianDate } from '@/lib/utils'
-import { fetchCourseDetails } from '@/app/api/courses/[slug]/route'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
+import { coursesService } from '@/services/content/courses.services';
 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const courseDetails = await fetchCourseDetails(slug);
+  const courseDetails = await coursesService.getCourseBySlug(slug);
 
   return {
     title: courseDetails.course.title,
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CourseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const courseDetails = await fetchCourseDetails(slug);
+  const courseDetails = await coursesService.getCourseBySlug(slug);
 
   const metadata = {
     title: `${courseDetails.course.title} | آکادمی کلبک`,

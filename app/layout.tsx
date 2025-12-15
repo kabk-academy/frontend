@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@/app/ui/globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { SessionProvider } from "@/contexts/SessionContext";
+import { SessionWrapper } from "@/contexts/Session-wrapper";
 import { dana } from "./ui/fonts";
 
 export const metadata: Metadata = {
@@ -19,16 +19,16 @@ export default function RootLayout({
       <body
         className={`${dana.className} antialiased`}
       >
-        <SessionProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            enableSystem
-            disableTransitionOnChange
-          >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <SessionWrapper>
             {children}
-          </ThemeProvider>
-        </SessionProvider>
+          </SessionWrapper>
+        </ThemeProvider>
       </body>
     </html>
   );
