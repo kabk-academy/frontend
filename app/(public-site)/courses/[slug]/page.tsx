@@ -1,5 +1,5 @@
 import { Instagram, Linkedin, Twitter } from 'lucide-react'
-import { toPersianDate } from '@/app/lib/utils'
+import { toPersianDate } from '@/lib/utils'
 import { fetchCourseDetails } from '@/app/api/courses/[slug]/route'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'

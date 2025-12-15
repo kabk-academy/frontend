@@ -1,9 +1,9 @@
 "use client"
 
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { cn } from "@/app/lib/utils";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
-import { RoadmapProps } from "@/app/lib/definitions";
+import { RoadmapProps } from "@/lib/definitions";
 import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";

@@ -1,12 +1,12 @@
 "use client"
 
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
-import { cn, getDominantColor } from "@/app/lib/utils";
+import { cn, getDominantColor } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Separator } from "../../ui/separator";
 import { Button } from "../../ui/button";
 
-import { toPersianNumbers } from "@/app/lib/utils";
+import { toPersianNumbers } from "@/lib/utils";
 
 interface CourseCardProps {
     title: string;

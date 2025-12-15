@@ -1,4 +1,4 @@
-import { recommendedCourses } from "@/app/lib/placeholder-data";
+import { recommendedCourses } from "@/lib/placeholder-data";
 import DashboardCourseCardGrid from "@/components/courses/lists/grids/dashboard-course-card-grid";
 import { fetchLatestCourses } from "@/app/api/courses/latest-courses/route";
 

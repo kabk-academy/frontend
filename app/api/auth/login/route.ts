@@ -1,4 +1,4 @@
-import { apiClient } from "@/app/lib/api-client";
+import { apiClient } from "@/lib/api-client";
 
 export async function POST(request: Request) {
     const { username, password } = await request.json();

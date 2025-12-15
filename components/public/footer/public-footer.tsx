@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { toPersianNumbers } from "@/app/lib/utils";
+import { toPersianNumbers } from "@/lib/utils";
 
 const categories: { title: string; href: string; description: string }[] = [
     {

@@ -1,6 +1,6 @@
 "use client";
 
-import { toPersianNumbers } from "@/app/lib/utils";
+import { toPersianNumbers } from "@/lib/utils";
 import {
     Pagination,
     PaginationContent,

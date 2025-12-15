@@ -1,6 +1,6 @@
-import { apiClient } from "@/app/lib/api-client";
-import { CourseCardProps, CourseDetailsResponse } from "@/app/lib/definitions";
-import { toPersianNumbers } from "@/app/lib/utils";
+import { apiClient } from "@/lib/api-client";
+import { CourseCardProps, CourseDetailsResponse } from "@/lib/definitions";
+import { toPersianNumbers } from "@/lib/utils";
 
 export async function fetchCourseDetails(slug: string): Promise<CourseDetailsResponse> {
     try {

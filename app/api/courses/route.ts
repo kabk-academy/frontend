@@ -1,6 +1,6 @@
-import { apiClient } from "@/app/lib/api-client";
-import { CourseCardProps, RoadmapProps, CourseListResponse, CategoryMeta, OrganizerMeta, ContentTypeMeta } from "@/app/lib/definitions";
-import { toPersianNumbers } from "@/app/lib/utils";
+import { apiClient } from "@/lib/api-client";
+import { CourseCardProps, RoadmapProps, CourseListResponse, CategoryMeta, OrganizerMeta, ContentTypeMeta } from "@/lib/definitions";
+import { toPersianNumbers } from "@/lib/utils";
 
 export type CourseFilters = {
     category?: string | string[];

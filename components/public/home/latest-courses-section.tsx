@@ -1,5 +1,5 @@
 import { fetchLatestCourses } from "@/app/api/courses/latest-courses/route";
-import { CourseCardProps } from "@/app/lib/definitions";
+import { CourseCardProps } from "@/lib/definitions";
 import { CourseCard, CourseCardSkeleton } from "@/components/courses/items/course-card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

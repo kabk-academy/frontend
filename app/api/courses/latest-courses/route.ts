@@ -1,6 +1,6 @@
-import { apiClient } from "@/app/lib/api-client";
-import { CourseCardProps } from "@/app/lib/definitions";
-import { toPersianNumbers } from "@/app/lib/utils";
+import { apiClient } from "@/lib/api-client";
+import { CourseCardProps } from "@/lib/definitions";
+import { toPersianNumbers } from "@/lib/utils";
 
 export async function fetchLatestCourses() {
     try {
