@@ -16,15 +16,6 @@ function BannerHeader() {
     );
 }
 
-export const metadata: Metadata = {
-  title: {
-    template: '%s | آکادمی کلبک',
-    default: 'آکادمی کلبک',
-  },
-  description: 'پلتفرم آموزش آنلاین کبک برای یادگیری مهارت‌های جدید در زمینه‌های مختلف فناوری و توسعه نرم‌افزار.',
-  metadataBase: new URL('https://kabk-academy.foroutan.dev'),
-};
-
 
 export default function PublicSiteLayout({
     children,

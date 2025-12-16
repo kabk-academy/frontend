@@ -33,36 +33,70 @@ export function SignupForm({
         </div>
         <Field className='gap-2'>
           <FieldLabel htmlFor="firstName">نام</FieldLabel>
-          <Input id="firstName" type="text" placeholder="علی" required />
+          <Input
+            id="firstName"
+            name='firstName'
+            type="text"
+            placeholder="علی"
+            required
+          />
         </Field>
         <Field className='gap-2'>
           <FieldLabel htmlFor="lastName">نام خانوادگی</FieldLabel>
-          <Input id="lastName" type="text" placeholder="رضایی" required />
+          <Input
+            id="lastName"
+            name="lastName"
+            type="text"
+            placeholder="رضایی"
+            required
+          />
         </Field>
         <Field className='gap-2'>
           <FieldLabel htmlFor="email">ایمیل</FieldLabel>
-          <Input dir='ltr' id="email" type="email" placeholder="m@example.com" />
+          <Input
+            dir='ltr'
+            id="email"
+            name="email"
+            type="email"
+            placeholder="m@example.com"
+          />
           <FieldDescription>
             ایمیل شما برای تماس استفاده خواهد شد. ایمیل شما با کسی به اشتراک گذاشته نخواهد شد.
           </FieldDescription>
         </Field>
         <Field className='gap-2'>
           <FieldLabel htmlFor="phone">تلفن</FieldLabel>
-          <Input dir='ltr' id="phone" type="tel" placeholder="+98 912 345 6789" />
+          <Input
+            dir='ltr'
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="+98 912 345 6789"
+          />
           <FieldDescription>
             تلفن شما برای تماس استفاده خواهد شد. تلفن شما با کسی به اشتراک گذاشته نخواهد شد.
           </FieldDescription>
         </Field>
         <Field className='gap-2'>
           <FieldLabel htmlFor="password">رمز عبور</FieldLabel>
-          <Input id="password" type="password" required />
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            required
+          />
           <FieldDescription>
             رمز عبور باید حداقل ۸ کاراکتر باشد.
           </FieldDescription>
         </Field>
         <Field className='gap-2'>
           <FieldLabel htmlFor="confirmPassword">تأیید رمز عبور</FieldLabel>
-          <Input id="confirmPassword" type="password" required />
+          <Input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            required
+          />
           <FieldDescription>لطفاً رمز عبور خود را تأیید کنید.</FieldDescription>
         </Field>
         <Field>
@@ -71,7 +105,7 @@ export function SignupForm({
         <FieldSeparator>یا ادامه با</FieldSeparator>
         <Field>
           <Button variant="outline" type="button">
-            <Image src="/icons/google.svg" alt="Google Logo" width={16} height={16} className='size-4'/>
+            <Image src="/icons/google.svg" alt="Google Logo" width={16} height={16} className='size-4' />
             ثبت نام با گوگل
           </Button>
           <FieldDescription className="px-6 text-center">

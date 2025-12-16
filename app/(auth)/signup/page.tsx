@@ -1,5 +1,9 @@
 import { SignupForm } from '@/components/auth/signup-form'
 
+export const metadata = {
+  title: "ثبت نام",
+}
+
 export default function SignupPage() {
   return (
     <SignupForm />

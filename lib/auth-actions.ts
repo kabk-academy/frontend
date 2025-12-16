@@ -70,7 +70,6 @@ export async function signupAction(
   formData: FormData
 ): Promise<string | null> {
   try {
-    console.log('Signup formData:', formData)
     const firstName = formData.get('firstName') as string
     const lastName = formData.get('lastName') as string
     const email = formData.get('email') as string
@@ -78,9 +77,9 @@ export async function signupAction(
     const password = formData.get('password') as string
     const confirmPassword = formData.get('confirmPassword') as string
 
-    // random username generator
-    const username = `user-${Math.floor(Math.random() * 1000000)}`
-
+    
+    console.log('Signup data:', { firstName, lastName, email, phone, password, confirmPassword });
+    
     // Validate inputs
     if (!firstName || !lastName || !password || !confirmPassword) {
       return 'لطفا تمامی فیلدهای الزامی را پر کنید'
@@ -99,7 +98,6 @@ export async function signupAction(
       lastName,
       email: email || undefined,
       phone: phone || undefined,
-      username,
       password,
       confirmPassword,
     }
