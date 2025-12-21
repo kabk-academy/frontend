@@ -7,7 +7,7 @@ import { cookies } from 'next/headers'
 
 export async function SessionWrapper({ children }: { children: ReactNode }) {
   const accessToken = await getAccessToken()
-  
+
   let session: SessionContextType = {
     user: null,
     isAuthenticated: false
@@ -15,25 +15,30 @@ export async function SessionWrapper({ children }: { children: ReactNode }) {
 
   if (accessToken) {
     try {
-      const userData = await serverApiClient.get<{
-        id: number
-        full_name: string
-        username: string
-        email: string
-        phone?: string
-        avatar_url?: string
-        role?: string
+      const response = await serverApiClient.get<{
+        message: string
+        user_data: {
+          id: number
+          full_name: string
+          username: string
+          email: string
+          phone?: string
+          image?: string
+          role?: string
+        }
       }>('auth/user/')
 
 
+      const userData = response.user_data
+
       session = {
         user: {
-          id: userData.id.toString(),
+          id: userData.id,
           fullName: userData.full_name,
-          email: userData.email || '',
+          email: userData.email,
           phone: userData.phone || '',
-          username: userData.username || '',
-          avatar: userData.avatar_url || undefined,
+          username: userData.username,
+          avatar: userData.image,
           role: userData.role || 'student',
         },
         isAuthenticated: true,

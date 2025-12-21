@@ -65,6 +65,28 @@ export async function logoutAction() {
   redirect('/')
 }
 
+export async function googleLoginAction() {
+  'use server'
+  
+  const googleClientId = process.env.GOOGLE_CLIENT_ID
+  const redirectUri = process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'
+  
+  if (!googleClientId) {
+    throw new Error('Google Client ID not configured')
+  }
+  
+  const params = new URLSearchParams({
+    client_id: googleClientId,
+    redirect_uri: `${redirectUri}/api/auth/callback/google`,
+    response_type: 'code',
+    scope: 'openid email profile',
+    access_type: 'offline',
+    prompt: 'consent',
+  })
+  
+  redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`)
+}
+
 export async function signupAction(
   _previousState: string | null,
   formData: FormData
@@ -77,9 +99,7 @@ export async function signupAction(
     const password = formData.get('password') as string
     const confirmPassword = formData.get('confirmPassword') as string
 
-    
-    console.log('Signup data:', { firstName, lastName, email, phone, password, confirmPassword });
-    
+        
     // Validate inputs
     if (!firstName || !lastName || !password || !confirmPassword) {
       return 'لطفا تمامی فیلدهای الزامی را پر کنید'

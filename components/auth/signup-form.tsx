@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import Link from 'next/link'
-import { signupAction } from '@/lib/auth-actions'
+import { signupAction, googleLoginAction } from '@/lib/auth-actions'
 import { useActionState } from 'react'
 import Image from 'next/image'
 
@@ -104,7 +104,11 @@ export function SignupForm({
         </Field>
         <FieldSeparator>یا ادامه با</FieldSeparator>
         <Field>
-          <Button variant="outline" type="button">
+          <Button 
+            variant="outline" 
+            type="button"
+            onClick={() => googleLoginAction()}
+          >
             <Image src="/icons/google.svg" alt="Google Logo" width={16} height={16} className='size-4' />
             ثبت نام با گوگل
           </Button>

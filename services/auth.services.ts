@@ -84,6 +84,83 @@ export const authService = {
     }
   },
 
+  async loginWithGoogle(profile: {
+    email: string
+    name: string
+    given_name: string
+    family_name: string
+    picture?: string
+    sub: string
+  }) {
+    try {
+      const response = await fetch(`${BACKEND_URL}auth/google/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: profile.email,
+          name: profile.name,
+          given_name: profile.given_name,
+          family_name: profile.family_name,
+          picture: profile.picture,
+          sub: profile.sub,
+        }),
+      });
+
+      if (!response.ok) {
+        const error = await parseJsonSafe(response);
+        console.error('Backend error during Google auth:', error);
+        throw new Error(error.detail || error.error || 'Google login failed');
+      }
+
+      const data = await parseJsonSafe(response);
+
+      // Decode JWT to get expiry (optional, for reference)
+      let accessTokenExpiry;
+      try {
+        const decodedToken = JSON.parse(
+          Buffer.from(data.access_token.split('.')[1], 'base64').toString()
+        );
+        accessTokenExpiry = decodedToken.exp * 1000; // ms
+      } catch (e) {
+        console.warn('Failed to decode access_token, using fallback expiry', e);
+        accessTokenExpiry = Date.now() + 5 * 60 * 1000; // fallback 5 minutes
+      }
+
+      // Set httpOnly cookies
+      const cookieStore = await cookies();
+
+      await cookieStore.set('access_token', data.access_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24, // 1 day
+        path: '/',
+      });
+
+      await cookieStore.set('refresh_token', data.refresh_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+        path: '/',
+      });
+
+      return {
+        user: {
+          id: profile.sub,
+          email: data.user_data.email,
+          phone: data.user_data.phone,
+          fullName: data.user_data.full_name,
+          image: data.user_data.image,
+        },
+        accessTokenExpiry,
+      };
+    } catch (error) {
+      console.error('Google login error:', error);
+      throw error;
+    }
+  },
+
   async signup(credentials: SignUpCredentials) {
     try {
       let attemptsToGenerateUsername: number = 0;
