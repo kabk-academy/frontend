@@ -1,5 +1,6 @@
 // lib/server-api-client.ts
 import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 
@@ -100,6 +101,9 @@ export class ServerApiClient {
       const error = await response.json().catch(() => ({
         detail: 'An error occurred',
       }));
+      if (response.status === 404) {
+        notFound();
+      }
       throw new Error(error.detail);
     }
 

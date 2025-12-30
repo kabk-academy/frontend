@@ -14,10 +14,9 @@ export function RoadmapCard({ title, slug, imageUrl, totalHours, totalVideos, to
             'group',
             "h-fit p-2 rounded-lg transition-all duration-300 shadow-none",
             'gap-1',
-            "hover:bg-course-bg/40 hover:ring-12 hover:ring-course-bg/40"
         )}
         >
-            <Link href={`/courses/${slug}`}>
+            <Link href={`/roadmaps/${slug}`}>
                 <CardHeader className="p-0">
                     <img
                         src={imageUrl}

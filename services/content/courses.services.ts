@@ -6,6 +6,7 @@ import {
     CourseFilters,
     CourseCardProps as BaseCourseCardProps,
     RoadmapProps,
+    RoadmapDetailResponse,
     PaginatedResponse,
     ContentListResponse,
 } from "@/types";
@@ -129,6 +130,20 @@ export const coursesService = {
             await serverApiClient.post(`courses/${slug}/enroll/`);
         } catch (error) {
             console.error(`Error enrolling in course ${slug}:`, error);
+            throw error;
+        }
+    },
+
+    /**
+     * Fetch Roadmap Details by slug
+     * GET /api/v1/courses/roadmaps/{slug}/
+     */
+    async getRoadmapBySlug(slug: string): Promise<RoadmapDetailResponse> {
+        try {
+            const res = await serverApiClient.get<RoadmapDetailResponse>(`courses/roadmaps/${slug}/`);
+            return res;
+        } catch (error) {
+            console.error(`Error fetching roadmap ${slug}:`, error);
             throw error;
         }
     },

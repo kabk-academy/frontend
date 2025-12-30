@@ -1,20 +1,19 @@
 "use client"
 
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn, toPersianNumbers } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CourseCardProps } from "@/types";
 import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
-export function CourseCard({ title, slug, teachers, categories, imageUrl, totalHours }: Omit<CourseCardProps, 'contentType'>) {
+export function CourseCard({ id,title, slug, teachers, categories, imageUrl, totalHours }: Omit<CourseCardProps, "contentType">) {
     return (
         <Card className={cn(
             'group',
             "p-2 rounded-lg transition-all duration-300 shadow-none",
             'gap-1',
-            "hover:bg-course-bg/40 hover:ring-12 hover:ring-course-bg/40"
         )}
         >
             <Link href={`/courses/${slug}`}>
@@ -41,7 +40,7 @@ export function CourseCard({ title, slug, teachers, categories, imageUrl, totalH
                 <CardFooter className="p-0 mt-2 justify-start">
                     <p className="flex items-center gap-1 text-xs text-muted-foreground">
                         <Clock size={12} />
-                        {totalHours}
+                        {toPersianNumbers(totalHours)}
                         {" "}ساعت
                     </p>
                 </CardFooter>

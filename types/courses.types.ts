@@ -25,11 +25,10 @@ export type CourseCardProps = {
   id: number;
   title: string;
   slug: string;
-  description: string;
   teachers: Teacher[];
   categories?: Category[];
   imageUrl: string;
-  totalHours?: string;
+  totalHours: string;
   contentType: "course";
 };
 
@@ -170,6 +169,38 @@ export type CourseDetail = {
 export type CourseDetailsResponse = {
   course: CourseDetail;
   related_courses: RelatedCourse[];
+};
+
+// Roadmap Detail types
+export type RoadmapCourse = {
+  id: number;
+  title: string;
+  latin_title: string;
+  slug: string;
+  cover_image_url: string | null;
+  description: string;
+  excerpt: string;
+  total_hours: string;
+  published_at: string;
+  teachers: TeacherDetail[];
+  organizers: OrganizerDetail[];
+  categories: Category[];
+  attributes: Attribute[];
+  status: string;
+};
+
+export type RoadmapDetailResponse = {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  cover_image_url: string | null;
+  status: string;
+  published_at: string;
+  courses: RoadmapCourse[];
+  total_hours: string;
+  total_videos: string;
+  total_courses: string;
 };
 
 // Filter types
